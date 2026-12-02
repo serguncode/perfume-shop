@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Noir · ателье в Париже</title>
+<meta name="description" content="Ателье Noir: 14 rue de Tourigue, 75011 Paris. Часы, форма, как нас найти.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="index.html">Noi<b>r</b></a>
+  <nav class="nav" id="desktopNav">
+    <a class="nav-link" href="index.html">Главная</a>
+    <a class="nav-link" href="catalog.html">Ароматы</a>
+    <a class="nav-link" href="about.html">О бренде</a>
+    <a class="nav-link is-active" href="contacts.html">Контакты</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+    <svg viewBox="0 0 24 24"><path d="M6 6h13l-1.5 9a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 6z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <span class="cart-badge is-empty" id="cartBadge">0</span>
+  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Главная</a>
+  <a href="catalog.html">Ароматы</a>
+  <a href="about.html">О бренде</a>
+  <a class="is-active" href="contacts.html">Контакты</a>
+  <a href="checkout.html" id="mobileCartLink">Корзина</a>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+
+    <!-- Фасад ателье -->
+    <figure class="fig wide reveal">
+      <img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=1600&q=80&auto=format&fit=crop"
+           data-fallback="https://images.unsplash.com/photo-1486406146926-c627a92ad1c0?w=1600&q=80&auto=format&fit=crop"
+           alt="Классический парижский фасад здания ателье" loading="eager">
+      <figcaption class="cap">ATELIER NOIR · 14 RUE DE TOURIGUE · PARIS 11e · FAÇADE · 2024</figcaption>
+    </figure>
+
+    <!-- Информация + форма -->
+    <section class="sec">
+      <div class="sec-head reveal">
+        <span class="sec-num">—</span>
+        <h2 class="sec-title">Напишите <em>нам</em></h2>
+        <span class="sec-label">Contact</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="cblock">
+            <p class="cap">Адрес · Adresse</p>
+            <p>14 rue de Tourigue<br>75011 Paris, France</p>
+          </div>
+          <div class="cblock">
+            <p class="cap">Часы · Horaires</p>
+            <p>Вт — Сб 11:00 — 19:00<br>Визит — по записи</p>
+          </div>
+          <div class="cblock">
+            <p class="cap">Почта · Email</p>
+            <p><a href="mailto:atelier@noir.paris">atelier@noir.paris</a><br>
+               <a href="mailto:press@noir.paris">press@noir.paris</a></p>
+          </div>
+          <div class="cblock">
+            <p class="cap">Телефон</p>
+            <p><a href="tel:+33143550114">+33 1 43 55 01 14</a></p>
+          </div>
+          <div class="cblock">
+            <p class="cap">Соцсети</p>
+            <div class="socials">
+              <a href="#">Instagram</a>
+              <a href="#">Journal</a>
+              <a href="#">Newsletter</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Форма с JS-валидацией, без реальной отправки -->
+        <form class="cform reveal" id="contactForm" action="#" method="post" novalidate>
+          <label class="fld" id="fldName">
+            <span class="fld-label">Имя · Nom</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Ваше имя">
+            <span class="fld-err" id="errName"></span>
+          </label>
+          <label class="fld" id="fldEmail">
+            <span class="fld-label">Почта · Email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="your@email.com">
+            <span class="fld-err" id="errEmail"></span>
+          </label>
+          <label class="fld" id="fldMsg">
+            <span class="fld-label">Сообщение · Message</span>
+            <textarea name="message" rows="6" placeholder="Заказ, визит, вопрос по составу"></textarea>
+            <span class="fld-err" id="errMsg"></span>
+          </label>
+          <button class="btn" type="submit">Отправить</button>
+          <span class="form-status" id="formStatus"></span>
+        </form>
+      </div>
+    </section>
+
+    <!-- Карта — CSS-блок с сеткой линий (не iframe) -->
+    <section class="sec">
+      <div class="sec-head reveal">
+        <span class="sec-num">—</span>
+        <h2 class="sec-title">Как нас <em>найти</em></h2>
+        <span class="sec-label">Find Us</span>
+      </div>
+      <div class="map-stub reveal" role="img" aria-label="Схематичное расположение ателье Noir в 11-м округе Парижа">
+        <div class="map-road r1"></div>
+        <div class="map-road r2"></div>
+        <div class="map-road r3"></div>
+        <div class="map-road r4"></div>
+        <div class="map-water"></div>
+        <div class="map-pin"><span></span></div>
+        <div class="map-label cap">14 RUE DE TOURIGUE · 48.85°N 2.37°E</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Noir</div>
+        <p style="color:var(--ink-3);margin-top:18px;max-width:260px">Нишевые духи малыми партиями. Ателье и лаборатория в Париже.</p>
+      </div>
+      <div class="foot-col"><h4>Ателье</h4><p>14 rue de Tourigue<br>75011 Paris, France</p><a href="mailto:atelier@noir.paris">atelier@noir.paris</a></div>
+      <div class="foot-col"><h4>Часы</h4><p>Вт–Сб 11:00–19:00<br>Визит — по записи</p></div>
+      <div class="foot-col"><h4>Соцсети</h4><a href="#">Instagram</a><a href="#">Journal</a><a href="#">Newsletter</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="cap">© MMXIV–MMXXVI Noir Parfums SAS · Paris</span>
+      <span class="cap">Édition Noire — 6 compositions</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Корзина</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

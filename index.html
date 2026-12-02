@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir — нишевые духи малыми партиями</title>
+<meta name="description" content="Noir — шесть ароматов, созданных вручную в ателье на улице Туриг, Париж.">
+<!-- Шрифты: Playfair Display (заголовки), Manrope (текст, кнопки, меню), JetBrains Mono (номера и цены).
+     display=swap — текст виден сразу, шрифт подменяется без задержки. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!-- Three.js: importmap для ES-модулей (CDN). Флаг has-3d ставится при успехе; при ошибке остаётся CSS-флакон -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="three-bottle.js"></script>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+
+<!-- ============ ШАПКА (единая на всех страницах) ============ -->
+<header class="site-head" id="siteHead">
+  <a class="brand" href="index.html">Noi<b>r</b></a>
+  <nav class="nav" id="desktopNav">
+    <a class="nav-link is-active" href="index.html">Главная</a>
+    <a class="nav-link" href="catalog.html">Ароматы</a>
+    <a class="nav-link" href="about.html">О бренде</a>
+    <a class="nav-link" href="contacts.html">Контакты</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+    <svg viewBox="0 0 24 24"><path d="M6 6h13l-1.5 9a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 6z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <span class="cart-badge is-empty" id="cartBadge">0</span>
+  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a class="is-active" href="index.html">Главная</a>
+  <a href="catalog.html">Ароматы</a>
+  <a href="about.html">О бренде</a>
+  <a href="contacts.html">Контакты</a>
+  <a href="checkout.html" id="mobileCartLink">Корзина</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============
+     Логика: сначала текст, под ним 3D-банка. Скролл доворачивает банку
+     на 360°, после чего ей вешается .is-behind — она поднимается и уходит
+     ЗА текст (z-index ниже), а текст остаётся читаемым. Дальше банка
+     просто медленно крутится на фоне. Угол считает script.js (initHeroScroll),
+     сама модель — window.bottleModel из three-bottle.js. -->
+<section class="hero" id="hero">
+
+  <!-- 1) Текст: всегда поверх банки -->
+  <div class="hero__text">
+    <span class="hero-kicker">Партия 200 флаконов</span>
+    <h1 class="hero-title">Шесть ароматов.<br>Седьмого <em>пока</em> нет.</h1>
+    <p class="hero-sub">Мы делаем духи сами, в маленькой мастерской на улице Туриг в Париже. Смесь зреет месяцами, разливаем вручную. Больше двухсот флаконов за раз физически не делаем.</p>
+    <div class="hero-cta">
+      <a class="btn btn-pulse" href="catalog.html">Смотреть ароматы</a>
+      <a class="btn btn-ghost" href="about.html">О бренде</a>
+    </div>
+    <!-- Латунная hairline-линия: проявляется по мере докрутки банки -->
+    <div class="hero-rule" id="heroRule"><span id="heroRuleLabel">MAISON DE PARFUM · PARIS · MMXIV</span></div>
+  </div>
+
+  <!-- 2) Банка под текстом. .is-behind добавляет JS на progress >= 1 -->
+  <div class="hero__bottle" id="heroBottle">
+    <div class="hero-glow"></div>
+
+    <!-- Огромное слово за флаконом (проявляется при скролле) -->
+    <div class="hero-wordmark" id="heroWord">Noir</div>
+
+    <!-- Canvas для Three.js; если 3D недоступен — показывается CSS-флакон -->
+    <div class="bottle-stage-3d" id="bottle3d"></div>
+
+    <!-- CSS-3D запаска (показывается только если Three.js не загрузился) -->
+    <div class="bottle-fallback">
+      <div class="bottle-stage">
+        <div class="bottle">
+          <div class="face back"></div>
+          <div class="face side l"></div>
+          <div class="face side r"></div>
+          <div class="face front"></div>
+          <div class="cap3d"></div>
+          <div class="gloss"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Подсказка «крути дальше» — прячем после начала скролла -->
+    <div class="hero-hint" id="heroHint">
+      <span class="cap">Крутите дальше</span>
+      <span class="line"></span>
+    </div>
+
+    <!-- Вертикальные подписи (десктоп) -->
+    <span class="hero-vert left">Parfum · Édition Noire</span>
+    <span class="hero-vert right">Atelier — Paris 48.85°N</span>
+  </div>
+
+  <!-- 3) Спейсер: даёт место под скролл-анимацию докрутки -->
+  <div class="hero__scroll-space"></div>
+
+  <div class="hero-fade"></div>
+</section>
+
+<!-- ============ 01 МАНИФЕСТ ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Манифест</h2>
+      <span class="sec-label">The House</span>
+    </div>
+    <div class="cols-2 reveal">
+      <div class="col-text">
+        <div class="manifest-lines reveal-lines">
+          <p class="mline">Мы не делаем духи <em>на каждый день.</em></p>
+          <p class="mline dim">Двести флаконов на партию. Мастерская на улице Туриг, одиннадцатый округ.</p>
+          <p class="mline">И не отдаём аромат в розлив, пока парфюмер не скажет «всё».</p>
+        </div>
+        <hr class="hr" style="margin:48px 0">
+        <p>Ароматов шесть, и все они разные. Смесь зреет от восемнадцати месяцев, настаивается в тёмном стекле при 14°C. Разливаем вручную: воронка, терпение, номер на донышке.</p>
+        <p>Парфюмер работает с материалом, а не с трендом: ирис из Кастеля, уд из Ассама, роза из Испарты. Двести флаконов — это не приём: столько мы успеваем сделать.</p>
+      </div>
+      <figure class="fig">
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1200&q=80&auto=format&fit=crop"
+             data-fallback="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop"
+             alt="Тёмный натюрморт: шёлк и дым" loading="lazy">
+        <span class="fig-vert">ATELIER · PARIS 48.85°N</span>
+        <figcaption class="cap">ATELIER, RUE DE TOURIGA · 2024</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ИЗБРАННЫЕ АРОМАТЫ ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">С чего <em>начинают</em></h2>
+      <a class="sec-link" href="catalog.html">Все шесть — 06 →</a>
+    </div>
+    <div class="grid-3 reveal" id="featuredGrid">
+      <!-- Заполняется JS из PRODUCTS[0-2] -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 ПРОЦЕСС ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Как он <em>делается</em></h2>
+      <span class="sec-label">How it is made</span>
+    </div>
+    <div class="cols-2">
+      <ol class="steps reveal">
+        <li class="step stagger">
+          <span class="step-num">01</span>
+          <div>
+            <h3>Ищем сырьё</h3>
+            <p>Ирис смотрим в Кастеле, уд — в Ассаме, розу — в Испарте. Готовые базы не покупаем: только абсолют, смола и эфир.</p>
+            <p class="cap">Sourcing · 6 недель</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">02</span>
+          <div>
+            <h3>Собираем аккорд</h3>
+            <p>Композиция складывается на весах, в граммах. Формулу переписываем раз по двадцать, иногда больше.</p>
+            <p class="cap">Accord · 40 проб</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">03</span>
+          <div>
+            <h3>Ждём</h3>
+            <p>Концентрат лежит в тёмном стекле при 14°C от четырёх до восьми недель. За это время углы округляются, и аромат перестаёт спорить сам с собой.</p>
+            <p class="cap">Maceration · 8 недель</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">04</span>
+          <div>
+            <h3>Разливаем</h3>
+            <p>Партия — двести флаконов. Каждый наполняем вручную, закручиваем латунную крышку и пишем номер на донышке.</p>
+            <p class="cap">Filling · 200 units</p>
+          </div>
+        </li>
+      </ol>
+      <figure class="fig reveal">
+        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=80&auto=format&fit=crop"
+             data-fallback="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&q=80&auto=format&fit=crop"
+             alt="Лаборатория: руки парфюмера, колбы, пипетки" loading="lazy">
+        <figcaption class="cap">ЛАБОРАТОРИЯ · ВЗВЕШИВАНИЕ · 2023</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 СТАТИСТИКА ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat stagger"><b>6</b><span class="cap">Аромата в линейке</span></div>
+      <div class="stat stagger"><b>200</b><span class="cap">Флаконов на партию</span></div>
+      <div class="stat stagger"><b>18</b><span class="cap">Месяцев выдержки</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ПРЕССА ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Что <em>пишут</em></h2>
+      <span class="sec-label">Selected Press</span>
+    </div>
+    <ul class="press-list reveal">
+      <li class="press-item stagger">
+        <span class="press-name">Nez</span>
+        <span class="press-quote">«Cendre — пепел, в котором ещё тлеет амбра. Лучшее, что ателье выпустило за год».</span>
+        <span class="press-yr">Paris · 2025</span>
+      </li>
+      <li class="press-item stagger">
+        <span class="press-name">Monocle</span>
+        <span class="press-quote">«Двести флаконов на партию и ни одного лишнего слова в описаниях».</span>
+        <span class="press-yr">London · 2024</span>
+      </li>
+      <li class="press-item stagger">
+        <span class="press-name">Vogue</span>
+        <span class="press-quote">«Весы, тёмное стекло, руки. За пять лет — ни одной готовой базы».</span>
+        <span class="press-yr">Paris · 2024</span>
+      </li>
+      <li class="press-item stagger">
+        <span class="press-name">Galérne</span>
+        <span class="press-quote">«Iris Cendrée — ирис крупным планом. Пудрово, холодно, почти минерально».</span>
+        <span class="press-yr">Milan · 2023</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 ПОДПИСКА ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="subscribe reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title" style="margin-top:14px">Партия будет — <em>скажем</em></h2>
+      <p class="muted" style="margin-top:14px">Партии выходят редко. Письмо будет одно — когда двести флаконов разлиты. Рассылок «раз в неделю» не заводим.</p>
+      <form id="subForm" novalidate>
+        <div class="sub-form">
+          <input type="email" id="subEmail" placeholder="your@email.com" autocomplete="email" aria-label="Почта">
+          <button class="btn btn-sm" type="submit">Подписаться</button>
+        </div>
+        <span class="sub-note" id="subNote"></span>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Noir</div>
+        <p style="color:var(--ink-3);margin-top:18px;max-width:260px">Нишевые духи малыми партиями. Ателье и лаборатория в Париже, 11-й округ.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Ателье</h4>
+        <p>14 rue de Tourigue<br>75011 Paris, France</p>
+        <a href="mailto:atelier@noir.paris">atelier@noir.paris</a>
+      </div>
+      <div class="foot-col">
+        <h4>Часы</h4>
+        <p>Вт–Сб 11:00–19:00<br>Визит — по записи</p>
+      </div>
+      <div class="foot-col">
+        <h4>Соцсети</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Journal</a>
+        <a href="#">Newsletter</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="cap">© MMXIV–MMXXVI Noir Parfums SAS · Paris</span>
+      <span class="cap">Édition Noire — 6 compositions</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ КОРЗИНА (slide-in) ============ -->
+<div class="backdrop" id="backdrop"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Корзина</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

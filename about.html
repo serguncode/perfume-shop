@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О бренде — Noir</title>
+<meta name="description" content="Noir — ателье нишевой парфюмерии в Париже. Шесть ароматов, малые партии, ручная работа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="index.html">Noi<b>r</b></a>
+  <nav class="nav" id="desktopNav">
+    <a class="nav-link" href="index.html">Главная</a>
+    <a class="nav-link" href="catalog.html">Ароматы</a>
+    <a class="nav-link is-active" href="about.html">О бренде</a>
+    <a class="nav-link" href="contacts.html">Контакты</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+    <svg viewBox="0 0 24 24"><path d="M6 6h13l-1.5 9a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 6z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <span class="cart-badge is-empty" id="cartBadge">0</span>
+  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Главная</a>
+  <a href="catalog.html">Ароматы</a>
+  <a class="is-active" href="about.html">О бренде</a>
+  <a href="contacts.html">Контакты</a>
+  <a href="checkout.html" id="mobileCartLink">Корзина</a>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <header class="page-head reveal">
+      <p class="cap">The House · Paris 11e</p>
+      <h1 class="page-title">О <em>бренде</em></h1>
+      <p class="page-lead">Noir — маленькое ателье на улице Туриг. Шесть ароматов. Седьмой не начнём, пока не закончим шестой.</p>
+    </header>
+
+    <!-- Фото ателье -->
+    <figure class="fig wide reveal">
+      <img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=1600&q=80&auto=format&fit=crop"
+           data-fallback="https://images.unsplash.com/photo-1486406146926-c627a92ad1c0?w=1600&q=80&auto=format&fit=crop"
+           alt="Фасад здания ателье в Париже" loading="eager">
+      <figcaption class="cap">ATELIER NOIR · 14 RUE DE TOURIGUE · PARIS 11e · 2024</figcaption>
+    </figure>
+
+    <!-- Манифест -->
+    <section class="sec">
+      <div class="cols-2">
+        <div class="reveal">
+          <div class="manifest-lines reveal-lines">
+        <p class="mline">Делаем <em>мало.</em></p>
+        <p class="mline dim">Ароматов шесть, флаконов в партии двести, месяцев на одну композицию — восемнадцать.</p>
+        <hr class="hr" style="margin:48px 0">
+        <p class="lead">Начали в 2014-м с одной комнаты на улице Туриг, одних весов и одного правила: не отдавать в розлив то, что не пережило двадцать пересмотров.</p>
+        <p class="muted">С тех пор поменялось только число отказов. Сезонных выпусков нет, в распродажах не участвуем, лицензии не продаём. Каждую партию нюхаем вслепую: если парфюмер не узнаёт в ней свой аромат, она уходит в архив, а не на полку.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Принципы -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Принципы</h2>
+        <span class="sec-label">Our Rules</span>
+      </div>
+      <ol class="steps reveal">
+        <li class="step stagger">
+          <span class="step-num">01</span>
+          <div>
+            <h3>Сначала материал</h3>
+            <p>Ирис смотрим в Кастеле, розу — в Испарте, уд — в Ассаме. Готовые базы не берём: только абсолют, смола и эфир.</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">02</span>
+          <div>
+            <h3>Никаких ускорителей</h3>
+            <p>Мацерация от четырёх до восьми недель при 14°C в тёмном стекле. Время — часть рецепта, сокращать не будем.</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">03</span>
+          <div>
+            <h3>Двести флаконов и всё</h3>
+            <p>Следующая партия выходит, когда предыдущая разошлась. Запасов на складе не держим.</p>
+          </div>
+        </li>
+        <li class="step stagger">
+          <span class="step-num">04</span>
+          <div>
+            <h3>Стекло, латунь, картон</h3>
+            <p>Тяжёлый флакон, латунная крышка, номер на донышке. Коробка — обычный картон без фольги: внутри и так есть на что посмотреть.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Команда / цифры -->
+    <section class="sec">
+      <div class="cols-2">
+        <div class="reveal">
+          <h2 class="sec-title" style="margin-bottom:22px">Нас <em>мало</em></h2>
+          <p class="muted">В ателье четверо: парфюмер, ассистент, технолог и человек, который лично закручивает крышки. Маркетологов не держим — о нас пишут те, кому мы дали понюхать.</p>
+          <div class="stats">
+            <div class="stat"><b>4</b><span class="cap">В ателье</span></div>
+            <div class="stat"><b>6</b><span class="cap">Ароматов</span></div>
+            <div class="stat"><b>1200</b><span class="cap">Флаконов в год</span></div>
+          </div>
+        </div>
+        <figure class="fig reveal">
+          <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1200&q=80&auto=format&fit=crop"
+               data-fallback="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop"
+               alt="Тёмный натюрморт: шёлк и дым в ателье" loading="lazy">
+          <span class="fig-vert">ATELIER · 2024</span>
+          <figcaption class="cap">МАСТЕРСКАЯ · ВЗВЕШИВАНИЕ АБСОЛЮ · 2024</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec">
+      <div class="subscribe reveal" style="text-align:center">
+        <h2 class="sec-title">Понюхать <em>вживую</em></h2>
+        <p class="muted" style="max-width:480px;margin:16px auto 22px">Аромат раскрывается только на коже. Заходите в ателье — покажем все шесть: на блоттерах и на запястье. Ничего покупать не обязаны.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a class="btn" href="contacts.html">Записаться на визит</a>
+          <a class="btn btn-ghost" href="catalog.html">Смотреть ароматы</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Noir</div>
+        <p style="color:var(--ink-3);margin-top:18px;max-width:260px">Нишевые духи малыми партиями. Ателье и лаборатория в Париже.</p>
+      </div>
+      <div class="foot-col"><h4>Ателье</h4><p>14 rue de Tourigue<br>75011 Paris, France</p><a href="mailto:atelier@noir.paris">atelier@noir.paris</a></div>
+      <div class="foot-col"><h4>Часы</h4><p>Вт–Сб 11:00–19:00<br>Визит — по записи</p></div>
+      <div class="foot-col"><h4>Соцсети</h4><a href="#">Instagram</a><a href="#">Journal</a><a href="#">Newsletter</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="cap">© MMXIV–MMXXVI Noir Parfums SAS · Paris</span>
+      <span class="cap">Édition Noire — 6 compositions</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Корзина</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

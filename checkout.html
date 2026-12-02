@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформление заказа — Noir</title>
+<meta name="description" content="Оформление заказа Noir: доставка, способ оплаты, подтверждение.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="index.html">Noi<b>r</b></a>
+  <nav class="nav" id="desktopNav">
+    <a class="nav-link" href="index.html">Главная</a>
+    <a class="nav-link" href="catalog.html">Ароматы</a>
+    <a class="nav-link" href="about.html">О бренде</a>
+    <a class="nav-link" href="contacts.html">Контакты</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+    <svg viewBox="0 0 24 24"><path d="M6 6h13l-1.5 9a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 6z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <span class="cart-badge is-empty" id="cartBadge">0</span>
+  </button>
+  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Главная</a>
+  <a href="catalog.html">Ароматы</a>
+  <a href="about.html">О бренде</a>
+  <a href="contacts.html">Контакты</a>
+  <a class="is-active" href="checkout.html" id="mobileCartLink">Корзина</a>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <header class="page-head reveal">
+      <p class="cap">Checkout · Noir Parfums</p>
+      <h1 class="page-title">Оформление <em>заказа</em></h1>
+    </header>
+
+    <!-- Шаги оформления -->
+    <div class="co-steps reveal">
+      <span class="co-step done"><i>✓</i> Корзина</span>
+      <span class="co-step now"><i>2</i> Доставка и оплата</span>
+      <span class="co-step"><i>3</i> Подтверждение</span>
+    </div>
+
+    <!-- ЭКРАН 1: форма -->
+    <div class="co-grid" id="coForm">
+      <form class="co-card" id="checkoutForm" action="#" method="post" novalidate>
+
+        <h2>Данные для доставки</h2>
+        <div class="fld-row">
+          <label class="fld" id="fldName">
+            <span class="fld-label">Имя и фамилия *</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Имя Фамилия">
+            <span class="fld-err" id="errName"></span>
+          </label>
+          <label class="fld" id="fldPhone">
+            <span class="fld-label">Телефон *</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+33 6 12 34 56 78">
+            <span class="fld-err" id="errPhone"></span>
+          </label>
+        </div>
+        <label class="fld" id="fldEmail">
+          <span class="fld-label">Почта *</span>
+          <input type="email" name="email" autocomplete="email" placeholder="your@email.com">
+          <span class="fld-err" id="errEmail"></span>
+        </label>
+        <label class="fld" id="fldAddress">
+          <span class="fld-label">Адрес доставки *</span>
+          <input type="text" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира">
+          <span class="fld-err" id="errAddress"></span>
+        </label>
+        <div class="fld-row">
+          <label class="fld" id="fldCity">
+            <span class="fld-label">Город *</span>
+            <input type="text" name="city" autocomplete="address-level2" placeholder="Paris">
+            <span class="fld-err" id="errCity"></span>
+          </label>
+          <label class="fld" id="fldZip">
+            <span class="fld-label">Индекс *</span>
+            <input type="text" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="75011">
+            <span class="fld-err" id="errZip"></span>
+          </label>
+        </div>
+
+        <h2 style="margin-top:34px">Способ оплаты</h2>
+        <!-- Визуальные переключатели: карта / при получении / СБП -->
+        <div class="pay-methods" id="payMethods">
+          <label class="pay sel">
+            <input type="radio" name="pay" value="card" checked>
+            <span class="pay-mark"></span>
+            <span>
+              <span class="pay-name">Картой онлайн</span><br>
+              <span class="pay-desc">Visa · Mastercard · Mir</span>
+            </span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="cod">
+            <span class="pay-mark"></span>
+            <span>
+              <span class="pay-name">При получении</span><br>
+              <span class="pay-desc">Наличные или карта у курьера</span>
+            </span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="sbp">
+            <span class="pay-mark"></span>
+            <span>
+              <span class="pay-name">СБП</span><br>
+              <span class="pay-desc">Перевод по QR-коду</span>
+            </span>
+          </label>
+        </div>
+        <!-- Поля карты — только при выборе «картой» -->
+        <div class="fld-row" id="cardFields">
+          <label class="fld" id="fldCard">
+            <span class="fld-label">Номер карты</span>
+            <input type="text" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19">
+            <span class="fld-err" id="errCard"></span>
+          </label>
+          <label class="fld" id="fldExp">
+            <span class="fld-label">Срок · MM/YY</span>
+            <input type="text" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="12/28" maxlength="5">
+            <span class="fld-err" id="errExp"></span>
+          </label>
+        </div>
+
+        <label class="fld" style="margin-top:22px">
+          <span class="fld-label">Комментарий к заказу</span>
+          <textarea name="comment" rows="3" placeholder="Например: позвонить за час до доставки"></textarea>
+        </label>
+
+        <button class="btn" type="submit" id="coSubmit" style="width:100%;margin-top:26px">Оформить</button>
+        <span class="form-status" id="coStatus" style="margin-top:12px"></span>
+        <p class="cap" style="margin-top:14px">Оплата демонстрационная — реальные платежи не проводятся.</p>
+      </form>
+
+      <!-- Сводка заказа -->
+      <aside class="co-card" id="coSummary">
+        <h2>Ваш заказ</h2>
+        <ul class="co-items" id="coItems"></ul>
+        <div class="sum-row"><span>Товары</span><span id="coSub">—</span></div>
+        <div class="sum-row"><span>Доставка по Европе</span><span>€ 0</span></div>
+        <div class="sum-row total"><span>Итого</span><span id="coTotal">—</span></div>
+        <a class="btn btn-ghost btn-sm" href="catalog.html" style="width:100%">Назад к ароматам</a>
+      </aside>
+    </div>
+
+    <!-- ЭКРАН 2: спасибо за заказ -->
+    <div class="thanks" id="coThanks" hidden>
+      <div class="thanks-mark">✓</div>
+      <span class="co-step done" style="justify-content:center;margin-bottom:20px"><i>✓</i> Заказ принят</span>
+      <h1>Спасибо, заказ <em>принят</em></h1>
+      <p>Номер заказа: <span class="order-no" id="orderNo">—</span></p>
+      <p>Письмо с деталями придёт на <span id="orderEmail" style="color:var(--ink)">—</span> — обычно в тот же день. Отправляем из ателье в течение трёх рабочих дней, на каждом флаконе номер.</p>
+      <div class="thanks-actions">
+        <a class="btn" href="catalog.html">Смотреть ароматы</a>
+        <a class="btn btn-ghost" href="index.html">На главную</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Noir</div>
+        <p style="color:var(--ink-3);margin-top:18px;max-width:260px">Нишевые духи малыми партиями. Ателье и лаборатория в Париже.</p>
+      </div>
+      <div class="foot-col"><h4>Ателье</h4><p>14 rue de Tourigue<br>75011 Paris, France</p><a href="mailto:atelier@noir.paris">atelier@noir.paris</a></div>
+      <div class="foot-col"><h4>Часы</h4><p>Вт–Сб 11:00–19:00<br>Визит — по записи</p></div>
+      <div class="foot-col"><h4>Соцсети</h4><a href="#">Instagram</a><a href="#">Journal</a><a href="#">Newsletter</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="cap">© MMXIV–MMXXVI Noir Parfums SAS · Paris</span>
+      <span class="cap">Édition Noire — 6 compositions</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Корзина</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
